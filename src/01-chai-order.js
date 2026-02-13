@@ -47,20 +47,57 @@
  */
 export function getChaiOrderLength(order) {
   // Your code here
+  if (typeof order !== "string") {
+    return -1;
+  }
+
+  return order.trim().length;
 }
 
 export function shoutChaiOrder(order) {
   // Your code here
+  if (typeof order !== "string") {
+    return "";
+  }
+
+  return order.trim().toUpperCase();
 }
 
 export function whisperChaiOrder(order) {
   // Your code here
+
+  if (typeof order !== "string") {
+    return "";
+  }
+
+  if (order.trim()) {
+    return order.trim().toLowerCase();
+  }
+
+  return "";
 }
 
 export function hasSpecialIngredient(order, ingredient) {
   // Your code here
+
+  if (typeof order !== "string" || typeof ingredient !== "string") {
+    return false;
+  }
+
+  const trimmedOrder = order.trim().toLowerCase();
+  const trimmedIngredient = ingredient.trim().toLowerCase();
+
+  return trimmedOrder.includes(trimmedIngredient);
 }
 
 export function getFirstAndLastChar(order) {
   // Your code here
+  if (typeof order !== "string" || !order.trim()) {
+    return null;
+  }
+  const trimmed = order.trim();
+  return {
+    first: trimmed.charAt(0),
+    last: trimmed.at(-1),
+  };
 }
