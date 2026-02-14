@@ -49,20 +49,55 @@
  */
 export function findPassenger(passengers, name) {
   // Your code here
+
+  if (!Array.isArray(passengers) || typeof name !== "string") {
+    return undefined;
+  }
+
+  const trimmedName = name.trim().toLowerCase();
+
+  return passengers.find((_) => _.name.trim().toLowerCase() === trimmedName);
 }
 
 export function getPassengerIndex(passengers, name) {
   // Your code here
+
+  if (!Array.isArray(passengers) || typeof name !== "string") {
+    return -1;
+  }
+
+  const trimmedName = name.trim().toLowerCase();
+
+  return passengers.findIndex(
+    (_) => _.name.trim().toLowerCase() === trimmedName,
+  );
 }
 
 export function isAnyWaitlisted(passengers) {
   // Your code here
+
+  if (!Array.isArray(passengers) || passengers.length === 0) {
+    return false;
+  }
+
+  return passengers.some((_) => _.status === "waitlisted");
 }
 
 export function areAllConfirmed(passengers) {
   // Your code here
+
+  if (!Array.isArray(passengers) || passengers.length === 0) {
+    return false;
+  }
+
+  return passengers.every((_) => _.status === "confirmed");
 }
 
 export function getWaitlistedPassengers(passengers) {
   // Your code here
+  if (!Array.isArray(passengers)) {
+    return [];
+  }
+
+  return passengers.filter((_) => _.status === "waitlisted");
 }
