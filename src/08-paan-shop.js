@@ -47,16 +47,47 @@
  */
 export function createPaanOrder(basePaan, customizations) {
   // Your code here
+  if (typeof basePaan !== "object" || basePaan === null) {
+    return {};
+  }
+
+  if (typeof customizations !== "object" || customizations === null) {
+    return { ...basePaan };
+  }
+
+  return { ...basePaan, ...customizations };
 }
 
 export function freezeMenu(menu) {
   // Your code here
+
+  if (typeof menu !== "object" || menu === null) {
+    return {};
+  }
+
+  return Object.freeze(menu);
 }
 
 export function updatePrices(menu, increase) {
   // Your code here
+  if (!menu || typeof menu !== "object" || typeof increase !== "number") {
+    return {};
+  }
+
+  const newVal = Object.entries(menu).map(([key, value]) => [
+    key,
+    value + increase,
+  ]);
+
+  return { ...Object.fromEntries(newVal) };
 }
 
 export function mergeDailySpecials(regularMenu, specialsMenu) {
   // Your code here
+
+  if (typeof regularMenu !== "object" || typeof specialsMenu !== "object") {
+    return {};
+  }
+
+  return { ...regularMenu, ...specialsMenu };
 }
