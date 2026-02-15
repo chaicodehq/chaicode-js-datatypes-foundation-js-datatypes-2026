@@ -54,16 +54,92 @@
  */
 export function createThaliDescription(thali) {
   // Your code here
+
+  if (
+    typeof thali !== "object" ||
+    !thali ||
+    !thali.name ||
+    !thali.items ||
+    !thali.price
+  ) {
+    return "";
+  }
+
+  const { name, items, price, isVeg } = thali;
+
+  if (items.length === 0) {
+    return "";
+  }
+
+  return `${String(name).toUpperCase()} (${isVeg ? "Veg" : "Non-Veg"}) - Items: ${items.join(", ")} - Rs.${price.toFixed(2)}`;
 }
 
 export function getThaliStats(thalis) {
   // Your code here
+  if (!Array.isArray(thalis) || thalis.length === 0) {
+    return null;
+  }
+
+  const vegCount = thalis.filter((_) => _.isVeg).length;
+  const nonVegCount = thalis.filter((_) => !_.isVeg).length;
+  const thaliPrices = thalis.map((_) => _.price);
+  const totalThaliPrice = thaliPrices.reduce((previousPrice, currentPrice) => {
+    return previousPrice + currentPrice;
+  }, 0);
+
+  return {
+    totalThalis: thalis.length,
+    vegCount: vegCount,
+    nonVegCount: nonVegCount,
+    avgPrice: (totalThaliPrice / thalis.length).toFixed(2),
+    cheapest: Math.min(...thaliPrices),
+    costliest: Math.max(...thaliPrices),
+    names: thalis.map((_) => _.name),
+  };
 }
 
 export function searchThaliMenu(thalis, query) {
   // Your code here
+
+  if (!Array.isArray(thalis) || typeof query !== "string") {
+    return [];
+  }
+
+  const userQuery = query.trim().toLowerCase();
+
+  const vlaidThalis = thalis.filter((thali) => {
+    const trimmedItems = thali.items.map((item) => item.trim().toLowerCase());
+    const trimmedName = thali.name.trim().toLowerCase();
+    const validThalisByItems = trimmedItems.filter((item) =>
+      item.includes(userQuery),
+    );
+
+    return validThalisByItems.length > 0 || trimmedName.includes(userQuery);
+  });
+
+  return vlaidThalis;
 }
 
 export function generateThaliReceipt(customerName, thalis) {
   // Your code here
+
+  if (
+    !customerName ||
+    typeof customerName !== "string" ||
+    !Array.isArray(thalis) ||
+    thalis.length === 0
+  ) {
+    return "";
+  }
+
+  const customer = customerName.toUpperCase();
+  const count = thalis.length;
+  const lineItems = thalis.map((_) => `- ${_.name} x Rs.${_.price}`);
+  const total = thalis
+    .map((_) => _.price)
+    .reduce((prev, curr) => {
+      return prev + curr;
+    }, 0);
+
+  return `THALI RECEIPT\n---\nCustomer: ${customer}\n${lineItems}\n---\nTotal: Rs.${total}\nItems: ${count}`;
 }
